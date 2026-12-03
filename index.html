@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vývoj projektů Kreativní Prahy · časová osa</title>
+<meta name="description" content="Interaktivní časová osa milníků projektů Kreativní Prahy, které testují veřejný prostor v Praze.">
+<meta name="theme-color" content="#FF3796">
+<link rel="icon" href="assets/img/krep.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <main class="layout" id="layout" aria-busy="true">
+    <section class="card tl" id="tl" aria-label="Časová osa milníků">
+      <div class="state" id="state"><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p>Načítám milníky…</p></div>
+    </section>
+  </main>
+
+  <footer class="foot" id="foot"></footer>
+  <noscript><p class="noscript">Pro zobrazení časové osy je potřeba JavaScript.</p></noscript>
+</div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

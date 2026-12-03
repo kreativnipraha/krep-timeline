@@ -1,0 +1,7 @@
+# Do repozitáře nepatří žádná data milníků ani exporty z tabulky.
+*.csv
+*.xlsx
+*.xls
+data/
+.DS_Store
+Thumbs.db
