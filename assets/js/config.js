@@ -6,6 +6,9 @@ window.KREP_TIMELINE_CONFIG = {
      Vložte odkaz, který končí na  /pub?gid=...&single=true&output=csv  */
   DATA_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ4o0oJqqGVM-SkHWCtfh82ZMy2m_i43-Cj0HAvrpPkQdwCN0SbonuHaiQI-WkcH-HtLZbAqAWOF8EM/pub?gid=1001&single=true&output=csv",
 
+  /* Záloha: kopie CSV na tomto webu (pro Power BI, kde Google blokuje CORS). Obnovuje ji .github/workflows/sync-data.yml */
+  FALLBACK_URL: "data/milniky.csv",
+
   /* Záložní popisky linií. Máte-li v listu sloupec LINIE_NAZEV, použije se ten
      a tuto tabulku není nutné upravovat. */
   /* true = pod názvem milníku zobrazit řádek „linie · datum“ (zatím vypnuto, údaje jsou v detailu po rozkliknutí) */

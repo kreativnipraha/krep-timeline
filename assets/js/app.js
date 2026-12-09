@@ -83,8 +83,15 @@
     }
     var ctl = ("AbortController" in window) ? new AbortController() : null;
     var timer = setTimeout(function () { ctl && ctl.abort(); }, 15000);
-    fetch(url, { cache: "no-store", signal: ctl ? ctl.signal : undefined })
-      .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.text(); })
+    function get(u) {
+      return fetch(u, { cache: "no-store", signal: ctl ? ctl.signal : undefined })
+        .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.text(); });
+    }
+    /* Power BI (sandboxovaný iframe, Origin: null) blokuje CORS u Google Sheets;
+       v tom případě se použije kopie CSV z tohoto webu (data/milniky.csv, obnovuje GitHub Action). */
+    var fb = CFG.FALLBACK_URL ? new URL(CFG.FALLBACK_URL, location.href).href : "";
+    get(url)
+      .catch(function (e) { if (!fb || params.get("src")) throw e; if (DEBUG) console.warn("Primární zdroj selhal, používám zálohu:", e); return get(fb); })
       .then(function (txt) {
         clearTimeout(timer);
         var p = parseCSV(txt), need = ["OD", "NAZEV", "LINIE"].filter(function (k) { return p.head.indexOf(k) < 0; });

@@ -1,0 +1,23 @@
+name: sync-data
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stáhnout CSV
+        run: |
+          mkdir -p data
+          curl -fsSL "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ4o0oJqqGVM-SkHWCtfh82ZMy2m_i43-Cj0HAvrpPkQdwCN0SbonuHaiQI-WkcH-HtLZbAqAWOF8EM/pub?gid=1001&single=true&output=csv" -o data/milniky.tmp
+          head -c 2000 data/milniky.tmp | grep -q "NAZEV" && mv data/milniky.tmp data/milniky.csv
+      - name: Commit
+        run: |
+          git config user.name "sync-data"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/milniky.csv
+          git diff --cached --quiet || (git commit -m "Aktualizace data/milniky.csv" && git push)

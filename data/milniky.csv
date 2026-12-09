@@ -1,0 +1,13 @@
+ID_MILNIK,ID_PROJEKT,LINIE,LINIE_NAZEV,TYP,UROVEN,NAZEV,OD,DO,PRESNOST,MC,POPIS,ODKAZ,FOTO,GEO_X,GEO_Y,STAV_DAT
+ZID-001,ZIDLE,ZIDLE,Židle a stolky,zahajeni,1,Vznik projektu Pražské židle a stolky,2015-01-01,,rok,,,,,,,ok
+PLA-001,PLACKY,PLACKY,Plácky,udalost,1,Testování využití prostoru na Mariánském náměstí,2019-01-01,,rok,,,,,,,ok
+PLA-002,PLACKY,PLACKY,Plácky,udalost,1,Plácek Šalamounky na Malvazinkách,2020-01-01,,rok,,,,,,,ok
+PLA-003,PLACKY,PLACKY,Plácky,udalost,1,Plácek v Americké ulici na Vinohradech,2020-01-01,,rok,,,,,,,ok
+PLA-004,PLACKY,PLACKY,Plácky,udalost,1,Projekt oživení Smetanova nábřeží,2021-01-01,,rok,,,,,,,ok
+PLA-005,PLACKY,PLACKY,Plácky,udalost,1,Plácek v Uhříněvsi na Praze 22,2021-01-01,,rok,,,,,,,ok
+PLA-006,PLACKY,PLACKY,Plácky,udalost,1,Testování prostoru na tramvajové smyčce Dlabačov,2022-01-01,,rok,,,,,,,ok
+PLA-007,PLACKY,PLACKY,Plácky,udalost,1,Testování školní ulice na Zbraslavi,2022-01-01,,rok,,,,,,,ok
+PLA-008,PLACKY,PLACKY,Plácky,udalost,1,Plácek před novou budovou FHS v Troji,2023-01-01,,rok,,,,,,,ok
+PLA-009,PLACKY,PLACKY,Plácky,udalost,1,Školní plácek před ZŠ Solidarita ve Strašnicích,2023-01-01,,rok,,,,,,,ok
+PLA-010,PLACKY,PLACKY,Plácky,udalost,1,Muzejní plácek před Poštovním muzeem na Praze 1,2024-01-01,,rok,,,,,,,ok
+PLA-011,PLACKY,PLACKY,Plácky,udalost,1,Pražské plácky a Úl venku,2025-01-01,,rok,,,,,,,ok

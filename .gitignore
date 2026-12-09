@@ -1,7 +1,5 @@
-# Do repozitáře nepatří žádná data milníků ani exporty z tabulky.
-*.csv
+# Jediná data v repozitáři: data/milniky.csv (kopie publikovaného listu, obnovuje GitHub Action).
 *.xlsx
 *.xls
-data/
 .DS_Store
 Thumbs.db
