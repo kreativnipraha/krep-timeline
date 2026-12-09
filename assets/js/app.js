@@ -125,7 +125,7 @@
   function lineCodes() { var seen = [], out = []; state.items.forEach(function (i) { if (seen.indexOf(i.line) < 0) { seen.push(i.line); out.push(i.line); } }); return out; }
 
   /* ---------- vykreslení ---------- */
-  function renderAll() { $("#layout").classList.remove("nodata"); /* Filtr, KPI, přehled po letech a shrnutí zůstávají v kódu pro budoucí použití, zatím se nevykreslují: renderFilter(); renderKpi(); renderYears(); renderCallout(); */ renderTimeline(); renderFoot(); syncUrl(); postHeight(); }
+  function renderAll() { $("#layout").classList.remove("nodata"); /* Filtr, KPI, přehled po letech a shrnutí zůstávají v kódu pro budoucí použití, zatím se nevykreslují: renderFilter(); renderKpi(); renderYears(); renderCallout(); */ renderTimeline(); renderFoot(); fit(); syncUrl(); postHeight(); }
 
   function renderFilter() {
     var codes = lineCodes(), vis = state.items.filter(function (i) { return i.lvl === 1 || state.detail; });
@@ -208,6 +208,20 @@
     var qs = p.toString(), h = state.open ? "#" + encodeURIComponent(state.open) : "";
     try { history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + h); } catch (e) { /* ignorovat */ }
   }
+  /* Přizpůsobení výšky oknu: osa se zmenší/zvětší (zoom) tak, aby se při zavřených detailech vešla bez posuvníku.
+     Při otevřeném detailu zůstává poslední měřítko a osa se posouvá. */
+  var baseScale = 1;
+  function fit() {
+    var b = document.body, app = $(".app");
+    if (!app || !window.innerHeight) return;
+    if (!state.open) {
+      b.style.zoom = 1;
+      var h = app.offsetHeight, s = h ? Math.min(1.3, Math.max(.55, (window.innerHeight - 2) / h)) : 1;
+      baseScale = Math.floor(s * 100) / 100;
+    }
+    b.style.zoom = baseScale;
+  }
+  window.addEventListener("resize", fit);
   function postHeight() {
     if (!EMBED || window.parent === window) return;
     try { window.parent.postMessage({ type: "krep-timeline:height", height: document.documentElement.scrollHeight }, "*"); } catch (e) { /* ignorovat */ }
@@ -230,9 +244,16 @@
       else if (a === "retry") load();
       return;
     }
+    var more = t.closest("a.more");
+    if (more) { /* v sandboxu (Power BI) může být target=_blank blokován; zkus window.open, pak navigaci okna */
+      var w = null; try { w = window.open(more.href, "_blank"); } catch (err) { /* ignorovat */ }
+      if (w) { e.preventDefault(); return; }
+      try { window.top.location.href = more.href; e.preventDefault(); } catch (err2) { /* ponechat výchozí chování odkazu */ }
+      return;
+    }
     var it = t.closest(".it");
     if (it) {
-      var id = it.dataset.id; state.open = state.open === id ? null : id; renderTimeline(); syncUrl(); postHeight();
+      var id = it.dataset.id; state.open = state.open === id ? null : id; renderTimeline(); fit(); syncUrl(); postHeight();
       var again = document.querySelector('.it[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); again && again.focus({ preventScroll: true }); return;
     }
     var yb = t.closest("[data-year]");
