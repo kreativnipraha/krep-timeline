@@ -20,7 +20,7 @@
   /* ---------- pomocné ---------- */
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function fmtDate(t) { var d = new Date(t); return d.getDate() + ". " + (d.getMonth() + 1) + ". " + d.getFullYear(); }
-  function safeUrl(u) { try { var x = new URL(u, location.href); return x.protocol === "https:" ? x.href : ""; } catch (e) { return ""; } }
+  function safeUrl(u) { if (!u || !String(u).trim()) return ""; try { var x = new URL(u, location.href); return x.protocol === "https:" ? x.href : ""; } catch (e) { return ""; } }
   function lineName(code) { return state.lineLabels[code] || (CFG.LINE_LABELS && CFG.LINE_LABELS[code]) || code; }
   function plural(n, one, few, many) { return n === 1 ? one : (n >= 2 && n <= 4 ? few : many); }
 
