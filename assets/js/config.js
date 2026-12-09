@@ -9,6 +9,13 @@ window.KREP_TIMELINE_CONFIG = {
   /* Záloha: kopie CSV na tomto webu (pro Power BI, kde Google blokuje CORS). Obnovuje ji .github/workflows/sync-data.yml */
   FALLBACK_URL: "data/milniky.csv",
 
+  /* Kam vede tlačítko „Více informací“, pokud milník nemá vlastní ODKAZ: stránka projektu podle linie. */
+  LINE_URLS: {
+    ZIDLE: "https://www.kreativnipraha.eu/cs/projekty/verejny-prostor/prazske-zidle-a-stolky",
+    PLACKY: "https://www.kreativnipraha.eu/cs/projekty/verejny-prostor/prazske-placky",
+    MISTO: "https://www.kreativnipraha.eu/cs/projekty/verejny-prostor/to-je-moje-misto"
+  },
+
   /* Záložní popisky linií. Máte-li v listu sloupec LINIE_NAZEV, použije se ten
      a tuto tabulku není nutné upravovat. */
   /* true = pod názvem milníku zobrazit řádek „linie · datum“ (zatím vypnuto, údaje jsou v detailu po rozkliknutí) */

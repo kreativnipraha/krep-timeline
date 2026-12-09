@@ -7,7 +7,8 @@
   var $ = function (s) { return document.querySelector(s); };
   var params = new URLSearchParams(location.search);
   var EMBED = params.get("embed") === "1";
-  var DEBUG = params.get("debug") === "1";
+  var DEBUG = params.get("debug") === "1" || params.get("debug") === "2";
+  var DEBUG2 = params.get("debug") === "2"; /* zápatí s údaji o načtení jen s ?debug=2 */
   var DAY = 864e5;
   var state = { items: [], skipped: [], lines: new Set(), detail: params.get("all") === "1", open: null, loadedAt: null, lineLabels: {}, yearsTouched: false };
 
@@ -65,7 +66,7 @@
     if (r.LINIE_NAZEV) state.lineLabels[r.LINIE] = r.LINIE_NAZEV;
     return { ok: {
       id: r.ID_MILNIK || ("r" + idx), line: r.LINIE, lvl: r.UROVEN === "2" ? 2 : 1, title: r.NAZEV, od: od, year: new Date(od).getFullYear(),
-      when: when, mc: r.MC || "", desc: r.POPIS || "", link: safeUrl(r.ODKAZ || ""), img: safeUrl(r.FOTO || ""), stav: (r.STAV_DAT || "").toLowerCase()
+      when: when, mc: r.MC || "", desc: r.POPIS || "", link: safeUrl(r.ODKAZ || "") || safeUrl((CFG.LINE_URLS || {})[r.LINIE] || ""), img: safeUrl(r.FOTO || ""), stav: (r.STAV_DAT || "").toLowerCase()
     } };
   }
 
@@ -192,11 +193,11 @@
   }
 
   function renderFoot() {
-    var f = $("#foot"); if (!f || (!DEBUG && state.items.length)) { if (f) f.innerHTML = ""; return; }
+    var f = $("#foot"); if (!f || (!DEBUG2 && state.items.length)) { if (f) f.innerHTML = ""; return; }
     var when = state.loadedAt ? state.loadedAt.toLocaleDateString("cs-CZ") + " " + state.loadedAt.toLocaleTimeString("cs-CZ", { hour: "2-digit", minute: "2-digit" }) : "";
-    var dbg = DEBUG ? " · přeskočeno řádků: " + state.skipped.length + " · k doplnění: " + state.items.filter(function (i) { return i.stav === "doplnit"; }).length + " · k ověření: " + state.items.filter(function (i) { return i.stav === "overit"; }).length : "";
+    var dbg = DEBUG2 ? " · přeskočeno řádků: " + state.skipped.length + " · k doplnění: " + state.items.filter(function (i) { return i.stav === "doplnit"; }).length + " · k ověření: " + state.items.filter(function (i) { return i.stav === "overit"; }).length : "";
     f.innerHTML = "<span>zdroj: <i>Kreativní Praha</i></span>" + (when ? "<span>načteno: " + esc(when) + dbg + "</span>" : "");
-    if (DEBUG && state.skipped.length) console.warn("Přeskočené řádky:\n" + state.skipped.join("\n"));
+    if (DEBUG2 && state.skipped.length) console.warn("Přeskočené řádky:\n" + state.skipped.join("\n"));
   }
 
   /* ---------- URL a rozměry ---------- */
